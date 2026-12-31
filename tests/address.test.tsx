@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { baseOf, modernAddress } from '../src/address'
+import { baseOf, keepIcon, modernAddress } from '../src/address'
 import { renderApp } from './render-app'
 
 test('the shop works out which folder it is in', () => {
@@ -25,4 +25,18 @@ test('titles match the ones search engines are given', async () => {
   renderApp('/product/loud-lemon/')
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Loud Lemon.')
   expect(document.title).toBe('Loud Lemon: lemon soft drink | Corner Soda')
+})
+test('the tab icon is still found after moving to another page', () => {
+  const start = location.href
+  document.head.innerHTML = '<link rel="icon" href="./icon.svg">'
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!
+  history.replaceState(null, '', '/corner-soda/')
+  const right = new URL('/corner-soda/icon.svg', location.href).href
+  keepIcon()
+  for (const page of ['/corner-soda', '/corner-soda/product/loud-lemon', '/corner-soda/orders']) {
+    history.pushState(null, '', page)
+    expect(new URL(icon.getAttribute('href')!, location.href).href).toBe(right)
+  }
+  document.head.innerHTML = ''
+  history.replaceState(null, '', start)
 })

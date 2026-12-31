@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { baseOf, keepIcon, modernAddress } from '../src/address'
 import { renderApp } from './render-app'
@@ -24,7 +24,7 @@ test('an address ending in / shows the same page', async () => {
 test('titles match the ones search engines are given', async () => {
   renderApp('/product/loud-lemon/')
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Loud Lemon.')
-  expect(document.title).toBe('Loud Lemon: lemon soft drink | Corner Soda')
+  await waitFor(() => expect(document.title).toBe('Loud Lemon: lemon soft drink | Corner Soda'))
 })
 test('the tab icon is still found after moving to another page', () => {
   const start = location.href

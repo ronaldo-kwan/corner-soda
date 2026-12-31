@@ -1,6 +1,14 @@
 {
-  "name": "online-shop",
+  "name": "corner-soda",
   "version": "1.0.0",
+  "description": "An online shop for Australian soft drinks, with 3D cans. Runs as a static website or with a Node.js server and SQLite.",
+  "license": "MIT",
+  "author": "Ronaldo Kwan",
+  "homepage": "https://ronaldo-kwan.github.io/corner-soda/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ronaldo-kwan/corner-soda.git"
+  },
   "private": true,
   "type": "module",
   "engines": {

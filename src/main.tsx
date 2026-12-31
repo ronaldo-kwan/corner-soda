@@ -1,11 +1,15 @@
 import '@fontsource-variable/inter-tight'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router'
+import { BrowserRouter } from 'react-router'
 import { App } from './App'
+import { baseOf, modernAddress } from './address'
 import { createStore } from './store'
 import './styles.css'
 
+const here: string = import.meta.url, base = import.meta.env.DEV ? '/' : baseOf(here), moved = modernAddress(location.hash, base)
+if (moved) history.replaceState(null, '', moved)
+
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><HashRouter><App store={createStore(window.SHOP_MODE)} /></HashRouter></StrictMode>
+  <StrictMode><BrowserRouter basename={base}><App store={createStore(window.SHOP_MODE)} /></BrowserRouter></StrictMode>
 )

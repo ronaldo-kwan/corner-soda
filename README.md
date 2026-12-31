@@ -2,7 +2,7 @@
 
 # Corner Soda
 
-**Real juice, loud flavours.** An online shop for Australian soft drinks, with 3D cans that fill up in front of you.
+**Real juice, loud flavours.** An e-commerce website for Australian soft drinks, with 3D cans that fill up in front of you.
 
 [![Deploy](https://github.com/ronaldo-kwan/corner-soda/actions/workflows/deploy.yml/badge.svg)](https://github.com/ronaldo-kwan/corner-soda/actions/workflows/deploy.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-161415)](LICENSE) ![Node.js 22.22+](https://img.shields.io/badge/node-22.22%2B-3c873a) ![React 19](https://img.shields.io/badge/react-19-0a7ea4) ![TypeScript](https://img.shields.io/badge/typescript-3178c6)
 
@@ -15,9 +15,11 @@
 ## Features
 
 - **3D cans:** fruit drops into the open can, splashes, and the lid snaps shut. Each flavour recolours the whole page.
-- **A full shop:** product pages, ingredients, a mixed pack, a slide-out cart, a three-step checkout and order history.
+- **Loading screen:** a can fills up while the shop gets ready, then lifts as the first fruit drops.
+- **Full e-commerce flow:** product pages, ingredients, a mixed pack, a slide-out cart, a three-step checkout and order history.
 - **Admin page:** add and edit drinks, change stock and prices, and update orders.
 - **Two ways to run:** as a static website with no server, or with a Node.js server and a SQLite database.
+- **Easy to find:** every drink has its own address, title, description and sharing picture, and there is a sitemap for search engines.
 - **Made for Australia:** Australian dollars, states and postcodes, and energy in kilojoules.
 - **Works for everyone:** phone and desktop layouts, keyboard support, and still pictures for people who ask for less motion.
 
@@ -37,7 +39,7 @@ npm install
 npm start
 ```
 
-Then open http://localhost:3000. The admin page is at http://localhost:3000/#/admin.
+Then open http://localhost:3000. The admin page is at http://localhost:3000/admin.
 
 | Command | What it does |
 |---|---|
@@ -84,6 +86,7 @@ In both versions, the cart stays in the visitor's browser, and the full card num
 | `src/` | The pages people see |
 | `shared/` | Rules and types used by both the pages and the server |
 | `server/` | The server and database |
+| `build/` | Makes a page for each address, with the details search engines read |
 | `tests/` | The tests. One shared set checks both ways of saving |
 | `docs/` | The design, the build plan, the first mockup and the pictures on this page |
 
@@ -101,6 +104,8 @@ In both versions, the cart stays in the visitor's browser, and the full card num
 
 **Any other static host:** run `npm run build` and upload the `dist/` folder.
 
+**If the shop moves,** for example to your own domain, change `SITE_URL` in `shared/shop.ts`. Search engines and shared links use it.
+
 **With the server:** run `npm start` and change these settings if you need to, for example `PORT=3001 npm start`.
 
 | Setting | Default | What it does |
@@ -116,6 +121,9 @@ In both versions, the cart stays in the visitor's browser, and the full card num
 | Name, email address, currency and the mixed pack | `shared/shop.ts` |
 | The starting drinks | `shared/sample-products.ts`, then use "Reset the shop" on the admin page |
 | States and postcode check | `shared/address.ts` |
+| Search titles and descriptions | `shared/seo.ts` |
+| Sharing pictures | `public/images/`, named after each drink |
+| Loading screen | `index.html` and `src/loading.ts` |
 | About page | `src/pages/About.tsx` |
 | Colours and layout | `src/styles.css` |
 | The can, fruit and splash | `src/three/` |

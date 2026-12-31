@@ -6,6 +6,7 @@ import { CartDrawer } from './components/CartDrawer'
 import { ErrorPanel } from './components/ErrorPanel'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { loading } from './loading'
 import { Glide, glideTo } from './motion/glide'
 import { About } from './pages/About'
 import { Admin } from './pages/Admin'
@@ -19,7 +20,8 @@ import { ShopProvider, toShopError, useShop } from './shop-context'
 function Frame() {
   const { store, state, error, reload } = useShop()
   const { said, say, setOpen } = useCart()
-  const { pathname } = useLocation(), main = useRef<HTMLElement>(null), before = useRef(pathname)
+  // Some hosts add a / to the end of an address.
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, '$1'), main = useRef<HTMLElement>(null), before = useRef(pathname)
   useEffect(() => {
     if (before.current === pathname) return
     before.current = pathname
@@ -27,6 +29,10 @@ function Frame() {
     glideTo(0, true)
     main.current?.querySelector('h1')?.focus({ preventScroll: true })
   }, [pathname, setOpen])
+  useEffect(() => {
+    // The shop page waits for its 3D can, so it says when it is ready itself.
+    if (state === 'failed' || (state === 'ready' && pathname !== '/')) loading.ready()
+  }, [state, pathname])
   const reset = async () => {
     await store.reset().catch((e) => say(toShopError(e).message))
     await reload()
@@ -34,7 +40,7 @@ function Frame() {
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => {
-        // Addresses use the # part, so the browser's own jump would leave the page.
+        // Keeps #main out of the address.
         e.preventDefault()
         main.current?.focus()
       }}>Skip to content</a>

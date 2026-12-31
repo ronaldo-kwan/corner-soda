@@ -2,6 +2,7 @@
   "compilerOptions": {
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
@@ -10,5 +11,5 @@
     "types": ["node", "vite/client"],
     "skipLibCheck": true
   },
-  "include": ["src", "shared", "server", "tests", "vite.config.ts"]
+  "include": ["src", "build", "shared", "server", "tests", "vite.config.ts"]
 }

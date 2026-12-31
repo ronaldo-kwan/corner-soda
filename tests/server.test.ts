@@ -1,10 +1,11 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import request from 'supertest'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 import { createApp } from '../server/app'
 import { openDatabase } from '../server/database'
+import { SITE_URL } from '../shared/shop'
 
 let folder: string, database: ReturnType<typeof openDatabase>, app: ReturnType<typeof createApp>
 beforeEach(() => {
@@ -54,4 +55,14 @@ test('data survives a restart', async () => {
   const second = openDatabase(file)
   expect(await second.listProducts()).toHaveLength(3)
   second.close()
+})
+
+test('a page address without a file still opens the shop', async () => {
+  writeFileSync(join(folder, '404.html'), `<script src="${new URL(SITE_URL).pathname}assets/a.js"></script>`)
+  const known = await request(app).get('/product/loud-lemon').set('Accept', 'text/html'), lost = await request(app).get('/nowhere').set('Accept', 'text/html')
+  expect(known.status).toBe(200)
+  expect(known.text).toContain('src="/assets/a.js"')
+  expect(lost.status).toBe(404)
+  expect(lost.text).toContain('src="/assets/a.js"')
+  expect((await request(app).get('/assets/missing.js')).text).not.toContain('<script')
 })

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { STATES } from '../../shared/address'
+import { ABOUT_TITLE } from '../../shared/seo'
 import { SHOP_NAME } from '../../shared/shop'
 import { EmailLink } from '../components/EmailLink'
 import { PackPicture, packContents } from '../components/MixedPack'
@@ -9,7 +10,7 @@ import { useShop } from '../shop-context'
 export function About() {
   const { products } = useShop(), cans = packContents(products)
   const juice = Math.round(products.reduce((sum, p) => sum + p.juice, 0) / products.length)
-  useTitle('About')
+  useTitle(ABOUT_TITLE)
   useColour()
   return (
     <div className="page wrap company">

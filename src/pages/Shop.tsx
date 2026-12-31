@@ -7,6 +7,7 @@ import { Ingredients } from '../components/Ingredients'
 import { MixedPack } from '../components/MixedPack'
 import { ProductCard } from '../components/ProductCard'
 import { Story } from '../components/Story'
+import { loading } from '../loading'
 import { glideTo } from '../motion/glide'
 import { useColour, useTitle } from '../page'
 import { useShop } from '../shop-context'
@@ -40,6 +41,8 @@ export function Shop() {
     if (target != null) glideTo(target)
   }, [location.key, location.state])
 
+  useEffect(() => { if (!featured) loading.ready() }, [featured])
+
   if (!featured) {
     return (
       <div className="page wrap">
@@ -55,6 +58,7 @@ export function Shop() {
         onFlavour={(next) => setParams({ flavour: next }, { preventScrollReset: true })} />
       <section className="goods wrap" ref={shelf} aria-label="Our drinks">
         <h2>{products.length === 4 && fruits.length === 4 ? <>Four flavours<br />all fizz</> : 'All our drinks'}<span className="dot">.</span></h2>
+        <p className="lead">Australian soft drinks made with real fruit juice.</p>
         <div className="grid">{products.map((p, i) => <ProductCard key={p.id} product={p} index={i} onIngredients={() => setAsked(p)} />)}</div>
         <div ref={pack}><MixedPack /></div>
       </section>

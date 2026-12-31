@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router'
+import { drinkTitle } from '../../shared/seo'
 import { formatPrice } from '../../shared/shop'
 import type { Product } from '../../shared/types'
 import { AddToCart } from '../components/AddToCart'
@@ -16,7 +17,7 @@ export function ProductPage() {
 }
 function Details({ product }: { product: Product }) {
   const picture = useRef<HTMLDivElement>(null)
-  useTitle(product.name)
+  useTitle(drinkTitle(product))
   useColour(product.fruit)
   return (
     <div className="page wrap drink">

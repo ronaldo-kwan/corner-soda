@@ -1,6 +1,8 @@
 import type { Fruit } from './types'
 
 export const SHOP_NAME = 'Corner Soda'
+/** Where the shop is online, ending in /. Search engines and shared links use it, so change it if the shop moves. */
+export const SITE_URL = 'https://ronaldo-kwan.github.io/corner-soda/'
 export const CURRENCY = 'AUD'
 /** How prices and dates are written. */
 export const LOCALE = 'en-AU'

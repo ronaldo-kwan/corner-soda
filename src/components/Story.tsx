@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { FRUIT_LOOK, formatPrice } from '../../shared/shop'
 import type { Fruit, Product } from '../../shared/types'
+import { loading } from '../loading'
 import { play, useCalm } from '../motion/calm'
 import { ribbonPaths } from '../motion/path'
 import type { Story as Engine } from '../three/story'
@@ -25,14 +26,20 @@ export function Story({ product, fruits, onFlavour, onIngredients, firstButton }
   useEffect(() => {
     let over = false
     // The 3D code is a separate download, so the text and buttons work before it arrives.
-    void import('../three/story').then(({ createStory }) => {
+    void import('../three/story').then(async ({ createStory }) => {
       if (over) return
       engine.current = createStory({
         story: story.current!, hero: hero.current!, sticky: sticky.current!, canvas: canvas.current!, words: words.current!, calm,
         ribbons: [...ribbons.current!.querySelectorAll<SVGPathElement>('path')], rows: [...words.current!.children] as HTMLElement[], onLost: () => setFlat(true)
       })
-      engine.current.choose(info.current)
-    }).catch(() => { if (!over) setFlat(true) })
+      loading.ready()
+      // The fruit drops once, so it waits until people can see it.
+      await loading.opened
+      if (!over) engine.current?.choose(info.current)
+    }).catch(() => {
+      loading.ready()
+      if (!over) setFlat(true)
+    })
     return () => {
       over = true
       engine.current?.stop()

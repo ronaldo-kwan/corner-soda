@@ -86,7 +86,7 @@ The working mockup is `docs/superpowers/specs/2026-12-31-shop-mockup.html`. Open
 | Checkout | Name, email, an Australian address (street, suburb, state, postcode) and a pretend Visa or Mastercard payment, then "Place order" |
 | About | A short introduction, the email address, and the number of drinks, average juice and can size worked out from the drinks on sale |
 | Orders | Orders placed from this browser. People can delete one order or their whole history. On the deployed site that removes the order from the browser. With a server, the shop keeps its own record |
-| Admin | Add, edit and delete products, see orders, change order status, reset the shop. Nothing links to it, so open it at `/#/admin` |
+| Admin | Add, edit and delete products, see orders, change order status, reset the shop. Nothing links to it, so open it at `/admin` |
 
 The shop starts with four drinks **(my call)**:
 
@@ -174,7 +174,7 @@ Two consequences:
 ## How it is built
 
 - **Pages:** React with TypeScript, built by Vite. TypeScript catches many mistakes before the site runs **(my call)**. Styling is ordinary CSS, with no design library **(my call)**.
-- **Page addresses:** they use a `#`, such as `/#/cart`, so links work on any static host without special settings.
+- **Page addresses:** they used a `#` at first. See "Added after launch" for how they work now.
 - **Server:** Node.js 22.22 or newer, with Express and Node's built-in SQLite, so there is no separate database to install. A small package called tsx runs the server's TypeScript files, because some copies of Node can't. SQLite may print an "experimental" warning, and the README explains it.
 - **Choosing the mode:** the site includes a small `config.js` that says "local". The server sends its own version that says "server". This replaces the earlier idea of checking for a server at startup, because it can't guess wrong. If the server stops, the shop shows an error and does not quietly switch to local storage.
 - **Storage:** both stores offer the same operations: list, save and delete products, place, list and update orders, and reset the data.
@@ -240,3 +240,9 @@ The project is set up as a Git repository, and nothing is committed or pushed un
 ## Left to the builder
 
 Exact spacing, internal function names, and exact message wording.
+
+## Added after launch
+
+- **Loading screen:** it is written into `index.html`, so it shows before the code arrives. It appears on the first page opened in a tab, stays for at least 1.3 seconds, and lifts when the 3D can is ready or after 4 seconds, whichever comes first. The fruit waits for it to lift.
+- **Page addresses:** pages use normal addresses such as `/product/loud-lemon/`. The build makes a file for each one, with its own title, description, sharing picture and facts for search engines. Old `#/` links still work. Orders, checkout and admin ask search engines not to list them.
+- **Prices in search:** the facts for search engines leave out prices and stock until the shop can take real orders.

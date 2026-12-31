@@ -1,4 +1,7 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import express, { type NextFunction, type Request, type Response } from 'express'
+import { SITE_URL } from '../shared/shop'
 import { ShopError, type ErrorCode, type ShopDatabase } from '../shared/types'
 
 const STATUS: Partial<Record<ErrorCode, number>> = { invalid: 400, not_found: 404, out_of_stock: 409, conflict: 409 }
@@ -37,6 +40,13 @@ export function createApp(database: ShopDatabase, { distDir, host }: { distDir: 
   })
   app.use('/api', (_req, res) => fail(res, 404, 'not_found', 'There is nothing at this address.'))
   app.use(express.static(distDir))
+  // Drinks added in admin have an address but no file, so they get the shop's page, which then shows the right drink.
+  app.get(/^[^.]*$/, async (req, res, next) => {
+    const page = await readFile(join(distDir, '404.html'), 'utf8').catch(() => null)
+    if (!page) return next()
+    const id = /^\/product\/([^/]+)\/?$/.exec(req.path)?.[1], known = id && (await database.listProducts()).some((p) => p.id === id)
+    res.status(known ? 200 : 404).type('html').send(page.replaceAll(`="${new URL(SITE_URL).pathname}`, '="/'))
+  })
 
   app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (error instanceof ShopError && STATUS[error.code]) return fail(res, STATUS[error.code]!, error.code, error.message)
